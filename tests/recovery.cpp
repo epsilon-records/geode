@@ -39,14 +39,17 @@ static Result render(int sr, const std::vector<float>& set, unsigned seed, bool 
 
 int main() {
     std::mt19937 g(11); std::uniform_real_distribution<float> u(0, 1); int stuck = 0, trials = 0;
-    for (int sr : { 22050, 44100, 48000, 96000 }) for (int t = 0; t < 5; ++t, ++trials) {
+    for (int sr : { 22050, 44100, 48000, 96000 }) for (int t = 0; t < 6; ++t, ++trials) {
         std::vector<float> set(kParamCount, std::numeric_limits<float>::infinity());   // infinity: keep the default
         if (t > 0) for (uint32_t i = 0; i < kParamCount; ++i) {                        // trial 0: the defaults
             const ParamDef& d = paramDef(i); if ((d.hints & kHintOutput) || u(g) < 0.5f) continue;
             float v = d.min + (d.max - d.min) * u(g); if (d.hints & kHintInteger) v = std::round(v); set[i] = v;
         }
+        // trial 5: only the reverb, so that the dry signal cannot hide a silent one
+        if (t == 5) { set.assign(kParamCount, std::numeric_limits<float>::infinity()); set[kMix] = paramDef(kMix).max; set[kFreeze] = 0; }
         const Result ref = render(sr, set, 100 + trials, false), r = render(sr, set, 100 + trials, true);
         bool quiet = false; for (int c = 0; c < 2; ++c) quiet |= ref.rms[c] > 1e-3 && r.rms[c] < 0.7 * ref.rms[c];
+        if (t == 5 && !(ref.rms[0] > 1e-3 && ref.rms[1] > 1e-3)) { ++stuck; printf("  no reverb to compare with: %d Hz\n", sr); }
         if (r.bad || quiet) { ++stuck; printf("  stuck: %d Hz, trial %d, %d non-finite, level %.4f %.4f, expected %.4f %.4f\n", sr, t, r.bad, r.rms[0], r.rms[1], ref.rms[0], ref.rms[1]); }
     }
     printf("recovery stuck=%d of %d\n", stuck, trials); return stuck != 0;

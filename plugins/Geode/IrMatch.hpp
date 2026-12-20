@@ -3,7 +3,7 @@
 // gap after the direct sound, the distance from the early-to-late energy balance, the width from the left/right
 // correlation, and the Post EQ from the remaining difference in spectrum. This is analysis, not convolution: the
 // result is ordinary Geode settings. Generic room-acoustics measures (Schroeder backward integration, ISO 3382 style
-// decay fits, clarity C50). License: MITNC-1.0.
+// decay fits, clarity C50). License: MIT.
 #pragma once
 #include "GeodeEngine.hpp"
 #include <cstdint>

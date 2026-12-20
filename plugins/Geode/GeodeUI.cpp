@@ -1,4 +1,4 @@
-// Geode — custom vector UI (DPF/NanoVG). Original design. License: MITNC-1.0.
+// Geode — custom vector UI (DPF/NanoVG). Original design. License: MIT.
 #include "DistrhoUI.hpp"
 #include "GeodePlugin.hpp"
 #include "UserPresets.hpp"

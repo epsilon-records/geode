@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
+// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
 // Engine defaults: Space 0.5 (between Chamber and Small Hall), decay 100%, brightness 50%, character 25%, distance 40%,
 // width 100%, mix 30%, no predelay, no EQ bands; 2.0: Modern algorithm, no thickness, ducking, gate or freeze.
 #pragma once

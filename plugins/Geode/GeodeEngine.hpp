@@ -8,7 +8,7 @@
 // Freeze makes the network lossless and stops new input.
 // Clean-room implementation from public, generic techniques (Jot/Chaigne FDN with absorptive loss filters,
 // Schroeder allpass diffusion, RBJ biquads, Zavalishin/Simper trapezoidal SVF). No third-party product code,
-// assets or disassembly were used. License: MITNC-1.0 (see LICENSE).
+// assets or disassembly were used. License: MIT (see LICENSE).
 #pragma once
 #include "Fft.hpp"
 #include <algorithm>

@@ -1,4 +1,4 @@
-// Geode — plugin entry point. License: MIT.
+// Geode — plugin entry point. License: MITNC-1.0.
 #include "GeodePlugin.hpp"
 
 START_NAMESPACE_DISTRHO

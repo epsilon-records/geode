@@ -352,12 +352,15 @@ public:
         void store(uint32_t x, std::memory_order m = std::memory_order_seq_cst) { v.store(x, m); }
     } anaWrite;
 
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n) {
         uint32_t w = anaWrite.load(std::memory_order_relaxed);
         const float meterFall = std::exp(-1.f / (0.3f * fs));
         for (uint32_t i = 0; i < n; ++i) {
             if (--ctl <= 0) { ctl = kCtl; control(); }
-            const float dl = inL[i], dr = inR[i];
+            const float dl = cleanIn(inL[i]), dr = cleanIn(inR[i]);
             mIn[0] = std::max(mIn[0] * meterFall, std::fabs(dl)); mIn[1] = std::max(mIn[1] * meterFall, std::fabs(dr));
             // air absorption (distance), into the predelay line
             air[0] += (dl - air[0]) * airK; air[1] += (dr - air[1]) * airK;

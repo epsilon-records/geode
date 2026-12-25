@@ -13,3 +13,4 @@ tests/fuzz
 tests/presets
 tests/bench
 tests/*.log
+tests/recovery

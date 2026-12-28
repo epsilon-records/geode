@@ -194,4 +194,4 @@ New parameters, styles and presets are only ever appended, so saved sessions and
 
 ## License
 
-[MITNC-1.0](LICENSE) (source-available). Built with [DPF](https://github.com/DISTRHO/DPF) (ISC license) and its bundled NanoVG (zlib license). `plugins/Geode/ResizeHandle.hpp` comes from DPF's examples and keeps its ISC notice.
+[GPL-3.0-or-later](LICENSE). Built with [DPF](https://github.com/DISTRHO/DPF) (ISC license) and its bundled NanoVG (zlib license). `plugins/Geode/ResizeHandle.hpp` comes from DPF's examples and keeps its ISC notice.
